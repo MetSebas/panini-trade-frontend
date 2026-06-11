@@ -1,0 +1,276 @@
+// ==========================================
+// Variables de Color y Diseño (Estilo Panini)
+// ==========================================
+$primary-color: #002D5E;    // Azul profundo (Clásico de álbumes)
+$accent-color: #D4AF37;     // Dorado para detalles
+$text-light: #F8F9FA;
+$text-dark: #333333;
+$bg-color: #F0F2F5;
+$hover-color: #004085;
+$danger-color: #DC3545;
+$dark: #000000;
+$light: #ffffff;
+$border-thick: 4px solid $dark;
+
+// ==========================================
+// Estilos Globales del Layout
+// ==========================================
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $bg-color;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+// ==========================================
+// Barra de Navegación
+// ==========================================
+.navbar {
+  background-color: $primary-color;
+  color: $text-light;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  // --- Logo ---
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    strong {
+      color: $text-light;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  // --- Menú de Navegación ---
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .menu-item {
+      color: rgba($text-light, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      position: relative;
+      transition: color 0.3s ease;
+
+      // Efecto de línea inferior al hacer hover o estar activo
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background-color: $accent-color;
+        transition: width 0.3s ease;
+      }
+
+      &:hover, &.active {
+        color: $text-light;
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+
+    // --- Botones y Estado de Usuario ---
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-left: 1px solid rgba($text-light, 0.2);
+      padding-left: 1.5rem;
+
+      .user-welcome {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: $accent-color;
+      }
+    }
+
+    // Estilos compartidos para botones
+    %btn-base {
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-login {
+      @extend %btn-base;
+      background-color: $accent-color;
+      color: $text-dark;
+      
+      &:hover {
+        background-color: darken($accent-color, 10%);
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-nav {
+      @extend %btn-base;
+      background-color: transparent;
+      color: $text-light;
+      border: 1px solid rgba($text-light, 0.5);
+
+      &:hover {
+        background-color: rgba($text-light, 0.1);
+        border-color: $text-light;
+      }
+    }
+
+    .btn-logout {
+      @extend %btn-base;
+      background-color: rgba($danger-color, 0.1);
+      color: #ffb3b3;
+      border: 1px solid rgba($danger-color, 0.5);
+
+      &:hover {
+        background-color: $danger-color;
+        color: white;
+        border-color: $danger-color;
+      }
+    }
+  }
+}
+
+// ==========================================
+// Área de Contenido Principal
+// ==========================================
+.content-area {
+  flex: 1; // Toma el espacio restante de la pantalla
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+// ==========================================
+// Responsividad (Móviles)
+// ==========================================
+@media (max-width: 768px) {
+  .navbar .container {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .navbar .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+
+    .user-info {
+      border-left: none;
+      padding-left: 0;
+      width: 100%;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+}
+
+.main-footer {
+  background-color: $primary-color;
+  color: $light;
+  text-align: center;
+  padding: 1.5rem;
+  border-top: $border-thick;
+  
+  p {
+    margin: 0;
+    font-weight: bold;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+}
+
+/* Contenedor principal flotante */
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  min-width: 280px;
+  max-width: 400px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  
+  /* Animación de entrada */
+  animation: slideIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+
+  /* Estilos de texto base */
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  /* --- VARIANTES DE COLOR (Controladas por [ngClass]) --- */
+  
+  &.success {
+    background-color: #137333; /* Verde que usas para 'Ofrezco' */
+    border-left: 6px solid darken(#137333, 15%);
+  }
+
+  &.error {
+    background-color: #d93025; /* Rojo vibrante para errores */
+    border-left: 6px solid darken(#d93025, 15%);
+  }
+
+  &.info {
+    background-color: #002D5E; /* Tu azul institucional */
+    border-left: 6px solid darken(#002D5E, 15%);
+  }
+
+  /* Contenido del texto */
+  .toast-content {
+    line-height: 1.4;
+  }
+}
+
+/* Keyframes para que entre deslizándose desde la derecha */
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

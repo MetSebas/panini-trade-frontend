@@ -1,0 +1,131 @@
+$primary: #002D5E;
+$secondary: #f8f9fa;
+$text-dark: #333;
+$text-light: #666;
+
+.about-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem 1rem;
+}
+
+/* Cabecera / Hero */
+.about-hero {
+  background: linear-gradient(135deg, $primary 0%, lighten($primary, 15%) 100%);
+  border-radius: 12px;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: white;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 20px rgba(0, 45, 94, 0.2);
+
+  h1 {
+    font-size: 3rem;
+    margin: 0 0 1rem 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+}
+
+/* Contenido Principal */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  border: 1px solid #eee;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .icon-wrapper {
+    font-size: 4rem;
+    min-width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $secondary;
+    border-radius: 50%;
+  }
+
+  .text-wrapper {
+    flex: 1;
+
+    h2 {
+      color: $primary;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    p {
+      color: $text-light;
+      line-height: 1.7;
+      font-size: 1.05rem;
+      margin: 0;
+      
+      strong {
+        color: $text-dark;
+      }
+    }
+  }
+}
+
+/* Footer */
+.about-footer {
+  margin-top: 4rem;
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 2px dashed #eee;
+  color: $text-light;
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 3rem 1.5rem;
+    h1 { font-size: 2.2rem; }
+  }
+
+  .info-card, .info-card.reverse {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    
+    .icon-wrapper {
+      font-size: 3rem;
+      min-width: 80px;
+      height: 80px;
+    }
+  }
+}

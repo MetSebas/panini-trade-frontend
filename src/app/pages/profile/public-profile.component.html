@@ -1,0 +1,79 @@
+<div class="public-profile-container" *ngIf="!isLoading && userInfo">
+  
+  <header class="user-header-card">
+    <div class="user-main-info">
+      <div class="avatar-large">{{ (userInfo?.nombre || userInfo?.user_nombre || 'U').charAt(0) | uppercase }}</div>
+      <div class="info-text">
+        <h2>{{ userInfo.nombre }}</h2>
+        <span class="trust-badge">⭐ {{ userInfo.puntos_confianza }} Puntos de Confianza</span>
+      </div>
+    </div>
+
+    <div class="user-actions">
+      <div class="review-system" *ngIf="!hasRated">
+        <p>¿Intercambiaste con este usuario?</p>
+        <div class="review-buttons">
+          <button (click)="dejarResena(true)" class="btn-rate up" title="Confiable">👍 +1</button>
+          <button (click)="dejarResena(false)" class="btn-rate down" title="Problemas">👎 -1</button>
+        </div>
+      </div>
+      <div class="review-thanks" *ngIf="hasRated">
+        ¡Gracias por tu feedback!
+      </div>
+
+      <a [href]="userInfo.whatsapp" target="_blank" class="btn-whatsapp">
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <section class="public-section">
+    <h3>Publicaciones Activas ({{ posts.length }})</h3>
+    
+    <div *ngIf="posts.length === 0" class="empty-state">
+      Este usuario no tiene ofertas ni búsquedas activas.
+    </div>
+
+    <div class="posts-list" *ngIf="posts.length > 0">
+      <article *ngFor="let post of posts" class="read-only-post">
+        <div class="mini-img">
+          <img [src]="'/assets/images/' + post.imgUrl" [alt]="post.code">
+        </div>
+        <div class="post-details">
+          <span class="badge" [ngClass]="post.post_tipo">
+            {{ post.post_tipo === 'ofrezco' ? 'OFREZCO' : 'BUSCO' }}
+          </span>
+          <h4>{{ post.code }}</h4>
+          <p class="desc">"{{ post.descripcion || 'Sin descripción' }}"</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="public-section">
+    <h3>Planilla de {{ userInfo.nombre }}</h3>
+    
+    <div *ngIf="planilla.length === 0" class="empty-state">
+      El inventario está vacío o es privado.
+    </div>
+
+    <div class="sticker-grid" *ngIf="planilla.length > 0">
+      <article *ngFor="let estampa of planilla" class="sticker-item">
+        <span class="quantity-badge" [class.repeated]="estampa.cantidad > 1">
+          x{{ estampa.cantidad }}
+        </span>
+        <div class="img-wrapper">
+          <img [src]="'/assets/images/' + estampa.imgUrl" [alt]="estampa.code">
+        </div>
+        <div class="sticker-info">
+          <strong>{{ estampa.code }}</strong>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+<div *ngIf="isLoading" class="loading-state">
+  Cargando perfil del coleccionista...
+</div>

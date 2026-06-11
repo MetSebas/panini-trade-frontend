@@ -1,0 +1,350 @@
+// Variables locales inspiradas en app.component.scss
+$primary: #002D5E;
+$accent: #D4AF37;
+$whatsapp-green: #25D366;
+$whatsapp-hover: #1EBE5D;
+$text-dark: #333;
+$text-muted: #666;
+
+.feed-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feed-header {
+  margin-bottom: 2rem;
+  text-align: center;
+
+  h1 {
+    color: $primary;
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+  }
+  
+  p {
+    color: $text-muted;
+    font-size: 1.1rem;
+  }
+}
+
+// Grid Responsivo
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+// Tarjeta Individual
+.post-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  // Header de la Tarjeta
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid #eee;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .avatar {
+        width: 35px;
+        height: 35px;
+        background-color: $primary;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .details {
+        display: flex;
+        flex-direction: column;
+
+        strong { color: $text-dark; font-size: 0.95rem; }
+        .trust-score { color: #f59e0b; font-size: 0.8rem; font-weight: 600; }
+      }
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: $text-muted;
+    }
+  }
+
+  // Cuerpo de la Tarjeta
+  .card-body {
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex: 1;
+
+    .sticker-details {
+      flex: 1;
+
+      h3 {
+        margin: 0.8rem 0 0.4rem 0;
+        font-size: 1.2rem;
+        color: $primary;
+      }
+
+      .description {
+        font-size: 0.9rem;
+        color: $text-muted;
+        font-style: italic;
+        line-height: 1.4;
+      }
+    }
+
+    .sticker-img-container {
+      width: 80px;
+      height: 110px;
+      flex-shrink: 0;
+      background: #f8f9fa;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  // Badges (Busco/Ofrezco)
+  .badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    &.ofrezco {
+      background-color: #e6f4ea;
+      color: #137333;
+    }
+
+    &.busco {
+      background-color: #e8f0fe;
+      color: #1967d2;
+    }
+  }
+
+  // Footer / Botón WhatsApp
+  .card-footer {
+    padding: 1rem 1.2rem;
+    background-color: #fcfcfc;
+    border-top: 1px solid #eee;
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding-bottom: 0.5rem;
+      padding-top: 0.5rem;
+      background-color: $whatsapp-green;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: $whatsapp-hover;
+      }
+    }
+  }
+}
+
+// Utilidades para estados (Carga, Error, Vacío)
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  color: $text-muted;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  border: 1px dashed #ccc;
+
+  &.error-text { color: #dc3545; border-color: #dc3545; }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba($primary, 0.2);
+  border-left-color: $primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+a{
+  text-decoration: none;
+}
+
+/* ... Tus estilos anteriores de feed-container, feed-header, posts-grid, etc ... */
+
+.create-post-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+  border: 1px solid #eee;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #002D5E;
+    font-size: 1.2rem;
+  }
+}
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .form-row {
+    display: flex;
+    gap: 1.5rem;
+    @media (max-width: 600px) { flex-direction: column; gap: 1rem; }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    label { font-size: 0.85rem; color: #555; margin-bottom: 0.4rem; font-weight: 600; }
+    
+    input[type="text"] {
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      &:focus { outline: none; border-color: #002D5E; }
+    }
+  }
+
+  /* Selector Radio Buttons */
+  .radio-group {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+
+    .radio-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #eee;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      
+      input { display: none; }
+      span { padding: 0.6rem; font-weight: bold; font-size: 0.9rem; }
+
+      /* Estados activos */
+      &.ofrezco:has(input:checked) { border-color: #137333; background: #e6f4ea; color: #137333; }
+      &.busco:has(input:checked) { border-color: #1967d2; background: #e8f0fe; color: #1967d2; }
+    }
+  }
+
+  /* Buscador Autocompletado */
+  .search-container {
+    position: relative;
+
+    .dropdown-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: 200px;
+      overflow-y: auto;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 1000;
+      margin: 4px 0 0 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+        
+        &:hover { background-color: #f8f9fa; }
+        .mini-img { width: 25px; height: 35px; border-radius: 3px; object-fit: cover; }
+        span { font-weight: 500; font-size: 0.9rem; }
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+
+    .feedback-msg {
+      color: #137333;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-submit {
+      padding: 0.8rem 2rem;
+      background: #002D5E;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s;
+
+      &:hover:not(:disabled) { opacity: 0.9; }
+      &:disabled { background: #ccc; cursor: not-allowed; }
+    }
+  }
+}

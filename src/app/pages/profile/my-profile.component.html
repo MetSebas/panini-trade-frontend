@@ -1,0 +1,149 @@
+<div class="profile-container">
+
+    <header class="profile-header">
+        <h2>Mi Colección</h2>
+        <p>Administra tu planilla y mantén tu inventario actualizado.</p>
+    </header>
+
+    <section class="add-sticker-panel">
+        <h3>Registrar Estampa</h3>
+
+        <form [formGroup]="agregarForm" (ngSubmit)="onAgregarEstampa()" class="add-form">
+
+            <div class="search-dropdown-container">
+                <label>Buscar Estampa por Código</label>
+
+                <input type="text" [formControl]="busquedaControl" placeholder="Ej. FWC 10, ARG 3..." autocomplete="off"
+                    (focus)="mostrarDropdown = true">
+
+                <ul class="dropdown-list" *ngIf="mostrarDropdown && estampasFiltradas.length > 0">
+                    <li *ngFor="let estampa of estampasFiltradas" (click)="seleccionarEstampa(estampa)">
+                        <div class="mini-img">
+                            <img [src]="'/assets/images/' + estampa.imgUrl" [alt]="estampa.code">
+                        </div>
+                        <span>{{ estampa.code }}</span>
+                    </li>
+                </ul>
+
+                <div class="dropdown-list empty-msg" *ngIf="mostrarDropdown && estampasFiltradas.length === 0">
+                    No se encontraron estampas con ese código.
+                </div>
+            </div>
+
+            <input type="hidden" formControlName="estampa_id">
+
+            <button type="submit" [disabled]="agregarForm.invalid" class="btn-primary">
+                Añadir a mi planilla
+            </button>
+        </form>
+
+        <div *ngIf="feedbackMsg" class="feedback-badge">
+            {{ feedbackMsg }}
+        </div>
+    </section>
+
+    <section class="inventory-section">
+        <h3>Estampas en Posesión ({{ planilla.length }})</h3>
+
+        <div *ngIf="isLoading" class="loading">Cargando tu colección...</div>
+
+        <div *ngIf="!isLoading && planilla.length === 0" class="empty-state">
+            Aún no tienes estampas registradas. ¡Comienza a agregar algunas!
+        </div>
+
+        <div *ngIf="!isLoading && planilla.length > 0" class="sticker-grid">
+            <article *ngFor="let estampa of planilla" class="sticker-item">
+
+                <span class="quantity-badge" [class.repeated]="estampa.cantidad > 1">
+                    x{{ estampa.cantidad }}
+                </span>
+
+
+
+                <div class="img-wrapper">
+                    <img [src]="'/assets/images/' + estampa.imgUrl" [alt]="estampa.code">
+                </div>
+
+                <div class="sticker-info">
+                    <strong>{{ estampa.code }}</strong>
+                    <button class="btn-remove-rect" (click)="quitar(estampa)" title="Quitar una estampa">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8z" />
+                        </svg>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="my-posts-section">
+        <h3>Mis Publicaciones Activas</h3>
+
+        <div *ngIf="isLoadingPosts" class="loading">Cargando tus publicaciones...</div>
+
+        <div *ngIf="!isLoadingPosts && misPosts.length === 0" class="empty-state">
+            No tienes publicaciones en el mercado en este momento.
+        </div>
+
+        <div class="management-list" *ngIf="!isLoadingPosts && misPosts.length > 0">
+
+            <article *ngFor="let post of misPosts" class="manage-card"
+                [ngClass]="{'is-completed': post.estado === 'completado'}">
+
+                <div class="post-info">
+                    <div class="mini-img">
+                        <img [src]="'/assets/images/' + post.imgUrl" [alt]="post.code">
+                    </div>
+                    <div class="details">
+                        <span class="badge" [ngClass]="post.post_tipo">
+                            {{ post.post_tipo === 'ofrezco' ? 'OFREZCO' : 'BUSCO' }}
+                        </span>
+                        <h4>Estampa {{ post.code }}</h4>
+                        <span class="date">{{ post.created_at | date:'dd MMM yyyy' }}</span>
+                    </div>
+                </div>
+
+                <div class="post-description">
+
+                    <div *ngIf="editingPostId !== post.post_id" class="read-mode">
+                        <p>{{ post.descripcion || 'Sin descripción adicional.' }}</p>
+                        <button (click)="iniciarEdicion(post)" class="btn-icon" title="Editar descripción"
+                            [disabled]="post.estado === 'completado'">
+                            ✏️ Editar
+                        </button>
+                    </div>
+
+                    <div *ngIf="editingPostId === post.post_id" class="edit-mode">
+                        <input type="text" [formControl]="editDescControl" placeholder="Nueva descripción...">
+                        <div class="edit-actions">
+                            <button (click)="guardarDescripcion(post)" class="btn-save">Guardar</button>
+                            <button (click)="cancelarEdicion()" class="btn-cancel">Cancelar</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="post-controls">
+
+                    <button *ngIf="post.estado === 'activo'" (click)="cambiarEstado(post, 'completado')"
+                        class="btn-action complete">
+                        ✅ Marcar Completado
+                    </button>
+
+                    <button *ngIf="post.estado === 'completado'" (click)="cambiarEstado(post, 'activo')"
+                        class="btn-action reactivate">
+                        🔄 Reactivar
+                    </button>
+
+                    <button (click)="eliminarPost(post.post_id)" class="btn-action delete">
+                        🗑️ Eliminar
+                    </button>
+
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</div>

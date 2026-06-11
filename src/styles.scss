@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+}
+
+/* Media query para asegurar 4 columnas en pantallas grandes */
+@media (min-width: 1000px) {
+    .hero-grid {
+        /* Fija las columnas a 4 */
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

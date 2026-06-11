@@ -1,0 +1,57 @@
+<div class="registration-container">
+    <h2>Crear Nueva Cuenta</h2>
+    <p>Regístrate para publicar, recomendar y más!</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="hero-form">
+        <div class="form-group">
+            <label>Nombre de Usuario</label>
+            <input type="text" formControlName="nombre" placeholder="Ej. Cristiano Ronaldo">
+            <span class="error" *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
+                El nombre es requerido (mín. 3 caracteres).
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" formControlName="email" placeholder="leo@messi.com">
+            <span class="error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                Ingresa un correo válido.
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" formControlName="password" placeholder="******">
+            <span class="error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                Mínimo 6 caracteres.
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label>Número de WhatsApp</label>
+            <div class="whatsapp-input-group">
+                <select formControlName="codigoPais" class="input-country">
+                    <option value="52">🇲🇽 +52 (México)</option>
+                    <option value="54">🇦🇷 +54 (Argentina)</option>
+                    <option value="57">🇨🇴 +57 (Colombia)</option>
+                    <option value="34">🇪🇸 +34 (España)</option>
+                    <option value="1">🇺🇸 +1 (USA)</option>
+                </select>
+
+                <input type="tel" formControlName="telefono" placeholder="Ej. 6671234567" class="input-phone">
+            </div>
+
+            <span class="error" *ngIf="registerForm.get('telefono')?.invalid && registerForm.get('telefono')?.touched">
+                Ingresa un número a 10 dígitos.
+            </span>
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid" class="btn-submit">
+            Registrar Usuario
+        </button>
+
+        <div *ngIf="message" [ngClass]="{'msg-success': !isError, 'msg-error': isError}" class="feedback">
+            {{ message }}
+        </div>
+    </form>
+</div>
